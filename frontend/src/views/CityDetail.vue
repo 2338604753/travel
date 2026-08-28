@@ -2,6 +2,8 @@
 import { ref, onMounted, computed } from "vue";
 import { useRoute } from "vue-router";
 import { getCity, generateGuide } from "../api";
+import { useFavorites } from "../composables/useFavorites";
+import { useToast } from "../composables/useToast";
 
 const route = useRoute();
 const city = ref(null);
@@ -9,10 +11,13 @@ const guide = ref(null);
 const loading = ref(true);
 const error = ref("");
 
+const { isFavorite, toggle } = useFavorites();
+const { toast } = useToast();
+const fav = computed(() => isFavorite(route.params.id));
+
 onMounted(async () => {
   try {
     city.value = await getCity(route.params.id);
-    // 用生成接口取该城市的攻略（这里强制不进 AI，直接用内置模板）
     guide.value = await generateGuide(city.value.name, true);
   } catch (e) {
     error.value = e.message;
@@ -21,20 +26,32 @@ onMounted(async () => {
   }
 });
 
+function onFav() {
+  const added = toggle(route.params.id);
+  toast(added ? "已收藏该城市" : "已取消收藏", added ? "success" : "info");
+}
+
 const budgetChip = computed(() => guide.value?.budget || "");
 const seasonChip = computed(() => guide.value?.bestSeason || "");
 </script>
 
 <template>
-  <div v-if="loading" class="state">
-    <span class="spinner"></span>
-    <span>加载中…</span>
+  <!-- 骨架屏 -->
+  <div v-if="loading" class="detail-skeleton">
+    <div class="sk hero"></div>
+    <div class="sk-row">
+      <div class="sk meta"></div>
+      <div class="sk meta"></div>
+      <div class="sk meta"></div>
+    </div>
+    <div class="sk block"></div>
+    <div class="sk block"></div>
   </div>
 
   <div v-else-if="error" class="state error">{{ error }}</div>
 
   <div v-else-if="city && guide">
-    <router-link to="/" class="back">← 返回城市列表</router-link>
+    <router-link to="/" class="back">← 返回</router-link>
 
     <header class="hero">
       <img :src="city.cover" :alt="city.name" />
@@ -44,6 +61,9 @@ const seasonChip = computed(() => guide.value?.bestSeason || "");
         <p>{{ city.nameEn }} · {{ city.country }}</p>
         <p class="desc">{{ city.description }}</p>
       </div>
+      <button class="fav-btn" :class="{ active: fav }" @click="onFav">
+        {{ fav ? "★ 已收藏" : "☆ 收藏" }}
+      </button>
     </header>
 
     <!-- 核心信息 -->
@@ -155,6 +175,25 @@ const seasonChip = computed(() => guide.value?.bestSeason || "");
   max-width: 520px;
   font-size: 15px;
 }
+.fav-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #7a8392;
+  font-weight: 600;
+  font-size: 14px;
+  transition: transform 0.2s, color 0.2s, background 0.2s;
+}
+.fav-btn:hover {
+  transform: scale(1.05);
+}
+.fav-btn.active {
+  background: #ffdd8a;
+  color: #c77800;
+}
 .cards {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -245,5 +284,39 @@ const seasonChip = computed(() => guide.value?.bestSeason || "");
 .note {
   margin: 18px 0 22px;
   font-size: 13px;
+}
+.detail-skeleton .sk {
+  background: linear-gradient(90deg, #e9edf3 25%, #f4f7fb 50%, #e9edf3 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+.detail-skeleton .hero {
+  height: 320px;
+}
+.sk.hero {
+  border-radius: 20px;
+}
+.sk-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 22px 0;
+}
+.sk.meta {
+  height: 80px;
+  border-radius: 14px;
+}
+.sk.block {
+  height: 120px;
+  border-radius: 16px;
+  margin-top: 20px;
+}
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
 }
 </style>

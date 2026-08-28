@@ -1,7 +1,18 @@
 <script setup>
-defineProps({
+import { useFavorites } from "../composables/useFavorites";
+import { useToast } from "../composables/useToast";
+
+const props = defineProps({
   city: { type: Object, required: true },
 });
+
+const { isFavorite, toggle } = useFavorites();
+const { toast } = useToast();
+
+function onFav() {
+  const added = toggle(props.city.id);
+  toast(added ? `已收藏 ${props.city.name}` : `已取消收藏 ${props.city.name}`, added ? "success" : "info");
+}
 </script>
 
 <template>
@@ -9,6 +20,14 @@ defineProps({
     <div class="thumb">
       <img :src="city.cover" :alt="city.name" loading="lazy" />
       <span class="region">{{ city.region }}</span>
+      <button
+        class="fav"
+        :class="{ active: isFavorite(city.id) }"
+        title="收藏"
+        @click.stop.prevent="onFav"
+      >
+        {{ isFavorite(city.id) ? "★" : "☆" }}
+      </button>
     </div>
     <div class="body">
       <div class="name-row">
@@ -62,6 +81,27 @@ defineProps({
   color: #fff;
   font-size: 12px;
   backdrop-filter: blur(4px);
+}
+.fav {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  color: #9aa4b2;
+  font-size: 22px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  transition: transform 0.2s, color 0.2s;
+}
+.fav:hover {
+  transform: scale(1.12);
+}
+.fav.active {
+  color: #ffb200;
 }
 .body {
   padding: 16px 18px 18px;

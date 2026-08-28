@@ -1,6 +1,8 @@
 <script setup>
-import { useRouter } from "vue-router";
-const router = useRouter();
+import Toast from "./components/Toast.vue";
+import { useFavorites } from "./composables/useFavorites";
+
+const { count } = useFavorites();
 </script>
 
 <template>
@@ -11,17 +13,42 @@ const router = useRouter();
         <span>旅 · 行迹</span>
       </router-link>
       <nav class="nav-links">
-        <router-link to="/">城市</router-link>
+        <router-link to="/" class="nav-city">
+          城市
+          <span v-if="count" class="badge">{{ count }}</span>
+        </router-link>
         <router-link to="/generate">AI 生成</router-link>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <router-view />
+    <router-view v-slot="{ Component }">
+      <transition name="page" mode="out-in">
+        <component :is="Component" />
+      </transition>
+    </router-view>
   </main>
 
   <footer class="footer">
     <div class="container">旅 · 行迹 · 前后端分离旅游攻略示例 · Vue 3 + Node.js</div>
   </footer>
+
+  <Toast />
 </template>
+
+<style scoped>
+.badge {
+  display: inline-block;
+  min-width: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--brand);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+  margin-left: 2px;
+}
+</style>

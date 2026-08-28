@@ -1,8 +1,10 @@
 <script setup>
 import { ref } from "vue";
 import { generateGuide } from "../api";
+import { useToast } from "../composables/useToast";
 
 const cityInput = ref("");
+const { toast } = useToast();
 const guide = ref(null);
 const loading = ref(false);
 const error = ref("");
@@ -33,6 +35,32 @@ async function onGenerate() {
 function pick(c) {
   cityInput.value = c;
   onGenerate();
+}
+
+async function copyGuide() {
+  if (!guide.value) return;
+  const g = guide.value;
+  const text = [
+    `${g.city} 旅行攻略`,
+    `最佳季节：${g.bestSeason}`,
+    `推荐天数：${g.recommendedDays} 天`,
+    `预算：${g.budget}`,
+    ``,
+    `✨ 必去景点：${g.highlights.join(" / ")}`,
+    `🍜 特色美食：${g.food.join(" / ")}`,
+    ``,
+    `🗓️ 建议行程：`,
+    ...g.itinerary.map((d) => `  ${d}`),
+    ``,
+    `💡 实用贴士：`,
+    ...g.tips.map((t) => `  ${t}`),
+  ].join("\n");
+  try {
+    await navigator.clipboard.writeText(text);
+    toast("攻略已复制到剪贴板", "success");
+  } catch {
+    toast("复制失败，请手动复制", "error");
+  }
 }
 </script>
 
@@ -70,11 +98,14 @@ function pick(c) {
   </p>
 
   <div v-if="guide" class="result">
-    <h2 class="result-title">
-      {{ guide.city }} 攻略
-      <span v-if="guide.generated" class="badge">AI/模板生成</span>
-      <span v-else class="badge built">精选数据</span>
-    </h2>
+    <div class="result-head">
+      <h2 class="result-title">
+        {{ guide.city }} 攻略
+        <span v-if="guide.generated" class="badge">AI/模板生成</span>
+        <span v-else class="badge built">精选数据</span>
+      </h2>
+      <button class="btn ghost copy" @click="copyGuide">📋 复制</button>
+    </div>
 
     <div v-if="guide.note" class="note muffled">{{ guide.note }}</div>
 
@@ -165,12 +196,22 @@ function pick(c) {
   border-radius: var(--radius);
   padding: 26px;
 }
+.result-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
 .result-title {
   display: flex;
   align-items: center;
   gap: 12px;
   font-size: 24px;
-  margin-bottom: 10px;
+}
+.copy {
+  padding: 8px 14px;
+  font-size: 14px;
 }
 .badge {
   font-size: 12px;

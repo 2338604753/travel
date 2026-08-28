@@ -56,6 +56,33 @@ export const cities = [
     cover: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800&q=80",
     description: "浪漫之都，塞纳河畔的艺术与咖啡香。",
   },
+  {
+    id: "hangzhou",
+    name: "杭州",
+    country: "中国",
+    nameEn: "Hangzhou",
+    region: "华东",
+    cover: "https://images.unsplash.com/photo-1537531383496-f4749b8032cf?w=800&q=80",
+    description: "人间天堂，西湖烟雨与江南诗意的目的地。",
+  },
+  {
+    id: "guangzhou",
+    name: "广州",
+    country: "中国",
+    nameEn: "Guangzhou",
+    region: "华南",
+    cover: "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?w=800&q=80",
+    description: "千年商都，早茶烟火气与摩登塔楼并存。",
+  },
+  {
+    id: "chongqing",
+    name: "重庆",
+    country: "中国",
+    nameEn: "Chongqing",
+    region: "西南",
+    cover: "https://images.unsplash.com/photo-1568564321589-3e581d074f9b?w=800&q=80",
+    description: "8D魔幻山城，火锅与霓虹夜景的江湖。",
+  },
 ];
 
 // 每个城市的基础攻略模块（用于生成 / 展示）
@@ -143,5 +170,44 @@ export const guideTemplates = {
       "Day 5: 巴黎圣母院 - 拉丁区 - 左岸咖啡",
     ],
     tips: ["博物馆通票节省排队时间", "扒手较多，注意随身物品"],
+  },
+  hangzhou: {
+    bestSeason: "春秋（3-5月、9-11月）",
+    recommendedDays: 3,
+    budget: "人均 2000-3500 元",
+    highlights: ["西湖", "灵隐寺", "西溪湿地", "京杭大运河", "河坊街"],
+    food: ["西湖醋鱼", "东坡肉", "龙井虾仁", "片儿川", "定胜糕"],
+    itinerary: [
+      "Day 1: 西湖 - 断桥 - 苏堤 - 白堤",
+      "Day 2: 灵隐寺 - 西溪湿地",
+      "Day 3: 河坊街 - 京杭大运河 - 胡雪岩故居",
+    ],
+    tips: ["西湖免费，建议在西湖边骑行", "雷峰塔看日落视角最佳"],
+  },
+  guangzhou: {
+    bestSeason: "秋冬（10-12月）",
+    recommendedDays: 3,
+    budget: "人均 2000-3500 元",
+    highlights: ["广州塔", "沙面", "陈家祠", "白云山", "北京路"],
+    food: ["广式早茶", "肠粉", "烧腊", "艇仔粥", "双皮奶"],
+    itinerary: [
+      "Day 1: 广州塔 - 珠江夜游",
+      "Day 2: 沙面 - 陈家祠 - 北京路步行街",
+      "Day 3: 白云山 - 上下九",
+    ],
+    tips: ["一定要体验一次广式早茶", "地铁覆盖面广，办一张羊城通"],
+  },
+  chongqing: {
+    bestSeason: "春秋（3-5月、10-11月）",
+    recommendedDays: 3,
+    budget: "人均 2000-3500 元",
+    highlights: ["洪崖洞", "解放碑", "长江索道", "磁器口", "武隆"],
+    food: ["重庆火锅", "重庆小面", "酸辣粉", "毛血旺", "山城汤圆"],
+    itinerary: [
+      "Day 1: 解放碑 - 洪崖洞 - 朝天门",
+      "Day 2: 磁器口 - 长江索道 - 南山一棵树",
+      "Day 3: 武隆天坑 / 仙女山（可一日往返）",
+    ],
+    tips: ["火锅辣度可调，建议选微辣", "山城地形复杂，穿舒适的运动鞋"],
   },
 };

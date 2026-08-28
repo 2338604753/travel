@@ -48,8 +48,10 @@ npm run dev
 ```
 
 浏览器打开 **http://localhost:5173**
-- 首页「发现城市」展示城市卡片，点击查看详情
-- 顶部「AI 生成」可输入任意城市名生成攻略
+- 首页「发现城市」展示城市卡片，点击查看详情，支持**搜索**与**只看收藏**
+- 城市卡片支持收藏（本地 localStorage，导航栏显示数量）
+- 顶部「AI 生成」可输入任意城市名生成攻略，支持**一键复制**
+- 全站骨架屏加载、Toast 提示、页面切换过渡动画
 
 > 前端开发服务器已把 `/api` 代理到 `http://localhost:3000`，无需处理跨域。
 
@@ -65,8 +67,9 @@ cd frontend && npm run build
 |------|------|------|
 | GET | `/api/health` | 健康检查 |
 | GET | `/api/cities` | 城市列表 |
+| GET | `/api/search?q=杭州` | 城市搜索（中文/英文/地区/国家） |
 | GET | `/api/cities/:id` | 单个城市信息 |
-| GET | `/api/generate?city=成都` | 生成攻略（`forceTemplate=true` 强制走模板） |
+| GET | `/api/generate?city=成都` | 生成攻略（`forceTemplate=true` 强制走模板，带 30 分钟缓存） |
 | POST | `/api/generate` | 生成攻略，body：`{ city, forceTemplate }` |
 
 ### 生成攻略示例
