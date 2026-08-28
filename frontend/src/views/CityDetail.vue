@@ -4,6 +4,7 @@ import { useRoute } from "vue-router";
 import { getCity, generateGuide } from "../api";
 import { useFavorites } from "../composables/useFavorites";
 import { useToast } from "../composables/useToast";
+import { downloadMarkdown } from "../utils/exportGuide";
 
 const route = useRoute();
 const city = ref(null);
@@ -61,9 +62,12 @@ const seasonChip = computed(() => guide.value?.bestSeason || "");
         <p>{{ city.nameEn }} · {{ city.country }}</p>
         <p class="desc">{{ city.description }}</p>
       </div>
-      <button class="fav-btn" :class="{ active: fav }" @click="onFav">
-        {{ fav ? "★ 已收藏" : "☆ 收藏" }}
-      </button>
+      <div class="hero-actions">
+        <button class="fav-btn" :class="{ active: fav }" @click="onFav">
+          {{ fav ? "★ 已收藏" : "☆ 收藏" }}
+        </button>
+        <button class="fav-btn export" @click="downloadMarkdown(guide)">📄 导出 MD</button>
+      </div>
     </header>
 
     <!-- 核心信息 -->
@@ -175,10 +179,14 @@ const seasonChip = computed(() => guide.value?.bestSeason || "");
   max-width: 520px;
   font-size: 15px;
 }
-.fav-btn {
+.hero-actions {
   position: absolute;
   top: 16px;
   right: 16px;
+  display: flex;
+  gap: 8px;
+}
+.fav-btn {
   padding: 8px 16px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.9);
@@ -193,6 +201,10 @@ const seasonChip = computed(() => guide.value?.bestSeason || "");
 .fav-btn.active {
   background: #ffdd8a;
   color: #c77800;
+}
+.fav-btn.export {
+  background: var(--brand);
+  color: #fff;
 }
 .cards {
   display: grid;

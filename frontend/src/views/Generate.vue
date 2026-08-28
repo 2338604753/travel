@@ -2,6 +2,7 @@
 import { ref } from "vue";
 import { generateGuide } from "../api";
 import { useToast } from "../composables/useToast";
+import { downloadMarkdown } from "../utils/exportGuide";
 
 const cityInput = ref("");
 const { toast } = useToast();
@@ -104,7 +105,10 @@ async function copyGuide() {
         <span v-if="guide.generated" class="badge">AI/模板生成</span>
         <span v-else class="badge built">精选数据</span>
       </h2>
-      <button class="btn ghost copy" @click="copyGuide">📋 复制</button>
+      <div class="result-actions">
+        <button class="btn ghost copy" @click="copyGuide">📋 复制</button>
+        <button class="btn ghost copy" @click="downloadMarkdown(guide)">📄 导出 MD</button>
+      </div>
     </div>
 
     <div v-if="guide.note" class="note muffled">{{ guide.note }}</div>
@@ -208,6 +212,10 @@ async function copyGuide() {
   align-items: center;
   gap: 12px;
   font-size: 24px;
+}
+.result-actions {
+  display: flex;
+  gap: 8px;
 }
 .copy {
   padding: 8px 14px;
