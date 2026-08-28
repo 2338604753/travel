@@ -9,6 +9,12 @@ const loading = ref(true);
 const error = ref("");
 const keyword = ref("");
 const onlyFav = ref(false);
+const activeRegion = ref("全部");
+
+const regions = computed(() => {
+  const list = cities.value.map((c) => c.region);
+  return ["全部", ...new Set(list)];
+});
 
 const { isFavorite } = useFavorites();
 
@@ -36,6 +42,9 @@ const filtered = computed(() => {
   }
   if (onlyFav.value) {
     list = list.filter((c) => isFavorite(c.id));
+  }
+  if (activeRegion.value !== "全部") {
+    list = list.filter((c) => c.region === activeRegion.value);
   }
   return list;
 });
@@ -66,6 +75,19 @@ const hasFavs = computed(() => cities.value.some((c) => isFavorite(c.id)));
       </div>
     </div>
   </header>
+
+  <!-- 地区筛选 -->
+  <div class="region-bar">
+    <button
+      v-for="r in regions"
+      :key="r"
+      class="region-chip"
+      :class="{ on: activeRegion === r }"
+      @click="activeRegion = r"
+    >
+      {{ r }}
+    </button>
+  </div>
 
   <!-- 骨架屏 -->
   <div v-if="loading" class="grid">
@@ -165,10 +187,11 @@ const hasFavs = computed(() => cities.value.some((c) => isFavorite(c.id)));
   height: 300px;
   padding: 0;
   overflow: hidden;
-  background: #fff;
+  background: var(--card);
+  border: 1px solid var(--line);
 }
 .sk {
-  background: linear-gradient(90deg, #e9edf3 25%, #f4f7fb 50%, #e9edf3 75%);
+  background: linear-gradient(90deg, var(--skel-a) 25%, var(--skel-b) 50%, var(--skel-a) 75%);
   background-size: 200% 100%;
   animation: shimmer 1.4s infinite;
 }
@@ -204,5 +227,30 @@ const hasFavs = computed(() => cities.value.some((c) => isFavorite(c.id)));
 }
 .empty-icon {
   font-size: 42px;
+}
+.region-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 26px;
+}
+.region-chip {
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.2s, background 0.2s, border-color 0.2s;
+}
+.region-chip:hover {
+  color: var(--brand);
+  border-color: var(--brand);
+}
+.region-chip.on {
+  background: var(--brand);
+  color: #fff;
+  border-color: var(--brand);
 }
 </style>

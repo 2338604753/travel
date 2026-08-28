@@ -286,7 +286,7 @@ const seasonChip = computed(() => guide.value?.bestSeason || "");
   font-size: 13px;
 }
 .detail-skeleton .sk {
-  background: linear-gradient(90deg, #e9edf3 25%, #f4f7fb 50%, #e9edf3 75%);
+  background: linear-gradient(90deg, var(--skel-a) 25%, var(--skel-b) 50%, var(--skel-a) 75%);
   background-size: 200% 100%;
   animation: shimmer 1.4s infinite;
 }

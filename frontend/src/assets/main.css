@@ -9,6 +9,26 @@
   --ok: #18a577;
   --radius: 16px;
   --shadow: 0 10px 30px rgba(20, 40, 80, 0.08);
+  /* 骨架屏渐变 */
+  --skel-a: #e9edf3;
+  --skel-b: #f4f7fb;
+  /* 顶栏半透明背景 */
+  --surface: rgba(255, 255, 255, 0.85);
+}
+
+/* 黑夜模式 */
+[data-theme="dark"] {
+  --brand: #6b9bff;
+  --brand-dark: #4a80f0;
+  --ink: #e6ebf2;
+  --muted: #7e8a9c;
+  --bg: #0e131b;
+  --card: #161d29;
+  --line: #29313f;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --skel-a: #1e2735;
+  --skel-b: #27323f;
+  --surface: rgba(22, 29, 41, 0.85);
 }
 
 * {
@@ -55,7 +75,7 @@ img {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba(255, 255, 255, 0.85);
+  background: var(--surface);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
 }
