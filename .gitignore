@@ -1,0 +1,7 @@
+# Node
+node_modules/
+dist/
+
+# 环境变量（可存放 OPENAI_API_KEY）
+.env
+.env.local

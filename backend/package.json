@@ -1,0 +1,18 @@
+{
+  "name": "travel-guide-backend",
+  "version": "1.0.0",
+  "description": "旅行攻略项目后端 - 提供城市列表、攻略查询与攻略生成接口",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": ["travel", "guide", "api"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  }
+}
